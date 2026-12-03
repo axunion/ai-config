@@ -2,8 +2,8 @@
 
 Fill every `<<placeholder>>` from step 1, or delete the line when the project has no
 real answer. The agents and `brief` read these sections by heading, so keep the
-headings exactly as written. How to write tests and commits comes from the user's global
-CLAUDE.md; these sections hold only what names something in this project.
+headings exactly as written. The sections stand on their own: they don't rely on the
+user's global CLAUDE.md, and take precedence where the two differ.
 
 ```markdown
 ## Project facts

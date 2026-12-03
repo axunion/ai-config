@@ -1,14 +1,14 @@
 ---
 name: setup-project
-description: Sets up (or audits) a project's Claude Code working setup so long tasks can run autonomously — "Project facts" and "Workflow" sections in CLAUDE.md, the reviewer (and optionally researcher) subagents, and the brief skill, all kept in the repository. Explicit invocation only — use when the user asks to "set up Claude for this project", "audit our Claude setup", or "update the project's Claude setup".
+description: Sets up (or audits) a project's Claude Code working setup so long tasks can run autonomously — "Project facts" and "Workflow" sections in CLAUDE.md, the reviewer and researcher subagents, and the brief skill, all kept in the repository.
 disable-model-invocation: true
 ---
 
 # Set up a project
 
-The user's global CLAUDE.md holds how they work everywhere (approach, testing style,
-commits, secrets). This skill writes only what names something in this project — its
-commands, risk areas, and agents — and keeps it in the repository.
+This skill writes the project's own working setup — its commands, risk areas, workflow,
+and agents — and keeps it in the repository. The written files stand on their own rather
+than relying on the user's global CLAUDE.md, and take precedence where the two differ.
 
 The setup rests on three things:
 
@@ -28,10 +28,8 @@ The setup rests on three things:
 | --- | --- | --- |
 | `CLAUDE.md` sections "Project facts", "Workflow" (and "Product character") | `references/claude-md.md`, filled in | always ("Product character" only for a rendered UI) |
 | `.claude/agents/reviewer.md` | `references/agents/reviewer.md`, verbatim | always |
-| `.claude/agents/researcher.md` | `references/agents/researcher.md`, verbatim | the project leans on external APIs that are easy to get wrong from memory |
+| `.claude/agents/researcher.md` | `references/agents/researcher.md`, verbatim | always |
 | `.claude/skills/brief/SKILL.md` | `references/skills/brief.md`, verbatim | always |
-| `.claude/skills/kickoff/` | — | deleted if present; `brief` replaces it |
-| `.claude/agents/tester.md` | — | deleted if present; the main conversation runs the checks itself |
 
 Implementation stays in the main conversation; agents only investigate or review.
 Codebase search is the built-in `Explore` agent, and a rendered UI is captured with the
@@ -59,16 +57,13 @@ Read, don't assume:
   user rather than guess.
 - Where conventions are written (CLAUDE.md, `.claude/rules/`, contributing guide, lint
   config).
-- External libraries whose API is fast-moving or easy to misremember — this alone decides
-  whether `researcher` is installed.
+- External libraries whose API is fast-moving or easy to misremember.
 - The existing CLAUDE.md, `.claude/agents/`, and `.claude/skills/`, read in full.
-- The model provider (`env` in the settings files). Outside the Anthropic API the
-  `opus`/`sonnet` aliases the agents pin can resolve to older models; raise it in step 2.
 
 ## 2. Confirm
 
-Show the drafted CLAUDE.md sections in full and list every file to create, overwrite,
-delete, or leave alone. Files this skill owns (the paths in the table above, and CLAUDE.md
+Show the drafted CLAUDE.md sections in full and list every file to create, overwrite, or
+leave alone. Files this skill owns (the paths in the table above, and CLAUDE.md
 sections with the same headings) are overwritten. Anything else — other agents or skills,
 other CLAUDE.md sections, an existing "Product character" section — is left untouched; if
 something there conflicts with the new setup, raise it here.
@@ -84,14 +79,12 @@ would change and write nothing.
 - Merge the filled-in sections into CLAUDE.md, replacing earlier versions of the same
   sections. "Product character" is written only when missing; once it exists it belongs
   to the user.
-- Copy the templates verbatim and delete the paths the table marks for deletion. When
-  `researcher` is not installed, drop its mentions from the "Workflow" and "Project facts"
-  sections.
+- Copy the templates verbatim.
 
 ## 4. Check
 
 - Every command in "Project facts" exists; run the cheap ones (typecheck, lint) once to
   confirm they work.
 - No `<<placeholder>>` is left in CLAUDE.md.
-- Frontmatter in the copied files is intact, and every agent "Workflow" names exists in
-  `.claude/agents/`.
+- Frontmatter in the copied files is intact, and every agent "Workflow" names, other than
+  built-in ones such as `Explore`, exists in `.claude/agents/`.

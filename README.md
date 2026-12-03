@@ -11,10 +11,5 @@ private dotfiles repository.
 - `web/setup.sh`: setup script for Claude Code on the web; paste it into the
   environment settings. It fetches `CLAUDE.md` from this repository.
 
-Link them into `~/.claude`:
-
-```sh
-ln -s "$PWD/claude/CLAUDE.md" ~/.claude/CLAUDE.md
-mkdir -p ~/.claude/skills
-for s in claude/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
-```
+On a local machine, symlink `CLAUDE.md` and each skill directory into `~/.claude`
+(`~/.claude/CLAUDE.md`, `~/.claude/skills/<name>`) so edits here take effect directly.

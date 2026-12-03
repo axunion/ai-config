@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Turns a task into a plan that can run autonomously — agrees the goal and checkable done-conditions with the user, splits the work into milestones that fit one session, and hands back a ready-to-paste /goal condition that runs test → implement → review → commit for each milestone. Explicit invocation only — use when the user invokes /brief.
+description: Turns a task into a plan that can run autonomously — agrees the goal and checkable done-conditions with the user, splits the work into milestones that fit one session, and hands back a ready-to-paste /goal condition that runs test → implement → review → commit for each milestone.
 disable-model-invocation: true
 argument-hint: "[task]"
 ---
@@ -28,18 +28,19 @@ Draft it and ask with AskUserQuestion only where the answer changes the work mat
 - **Done**: conditions, each marked with how it is checked: a test, a command, or a
   `/run` observation of the rendered UI. For look and feel, agree concrete visual
   criteria drawn from CLAUDE.md's "Product character" and the screens, states, and
-  viewports to capture; reviewer judges them from screenshots. What still can't be stated as a criterion
-  becomes a human checkpoint listed separately, not a done-condition.
+  viewports to capture; reviewer judges them from screenshots. What still can't be
+  stated as a criterion becomes a human checkpoint listed separately, not a
+  done-condition.
 - **Open decisions**: anything you'd otherwise have to guess.
 
 Revise until the user approves. The approved brief is the contract for the run.
 
 ## 3. Split into milestones
 
-Each milestone is one committable step with its own done-conditions, ordered so each
-builds on the last and the project passes its checks after every one. A task that fits
-in one milestone is fine; don't split for its own sake. If the milestones clearly won't
-fit in one session, say so and propose a smaller first scope instead.
+Each milestone is one feature, made as one commit, with its own done-conditions, ordered
+so each builds on the last and the project passes its checks after every one. A task
+that fits in one milestone is fine; don't split for its own sake. If the milestones
+clearly won't fit in one session, say so and propose a smaller first scope instead.
 
 ## 4. Prepare the run
 

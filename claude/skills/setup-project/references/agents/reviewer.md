@@ -30,7 +30,8 @@ written.
    A condition with no such test is a finding. Without done-conditions, apply the same
    to each behavior change. A weakened test is a finding too: a loosened assertion, an
    added skip or only, the code under test mocked out, or an expected value rewritten to
-   match new output, unless the task changes that behavior on purpose. So is a test that only checks implementation details.
+   match new output, unless the task changes that behavior on purpose. So is a test
+   that only checks implementation details.
 4. **Scope**: every changed line traces back to the task your prompt states; flag
    unrelated reformatting, renames, or improvements.
 5. **Simplicity**: flag speculative abstractions, unused flexibility, and error handling
@@ -39,7 +40,8 @@ written.
 7. **Rendered UI** (only when your prompt gives screenshots): `Read` each one and judge
    it against your prompt's visual criteria and CLAUDE.md's "Product character".
    Graders of UI tend to be lenient, so report everything that misses a criterion, not
-   only what is broken. A criterion, state, or viewport no screenshot covers is a finding too.
+   only what is broken. A criterion, state, or viewport no screenshot covers is a
+   finding too.
 
 If a command is denied, report the command and the error instead of working around it.
 

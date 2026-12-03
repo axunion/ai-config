@@ -35,8 +35,7 @@ for dir in . */; do
 done
 
 mkdir -p "$HOME/.claude"
-# Only the language setting is mirrored from the personal settings.json; the docs say cloud
-# sessions don't read user settings, so verify with /status in a fresh session.
+# Only the language setting is mirrored from the personal settings.json.
 echo '{ "language": "Japanese" }' > "$HOME/.claude/settings.json"
 # A failed fetch only warns, so the session still starts without the global rules.
 curl -fsSL https://raw.githubusercontent.com/axunion/ai-config/main/claude/CLAUDE.md \
