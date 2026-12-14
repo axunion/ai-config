@@ -13,9 +13,10 @@ than relying on the user's global CLAUDE.md, and take precedence where the two d
 The setup rests on three things:
 
 - **Facts live in one place**: the "Project facts" section of CLAUDE.md, which the main
-  conversation and every subagent load. The agents and `brief` read every
-  project-specific fact from there, so they are copied verbatim and updating them is an
-  overwrite, never a merge.
+  conversation always loads. `brief` reads it there. The agents start without CLAUDE.md
+  (`omitClaudeMd`) and get what they need in the delegation prompt, as "Workflow"
+  directs, so their definitions stand on their own. The agent and skill templates are
+  copied verbatim, so updating them is an overwrite, never a merge.
 - **Checks belong to the repository**: the main conversation runs them before every
   commit, and a git hook or CI enforces them for everyone. This skill records the
   commands; it doesn't build that enforcement.

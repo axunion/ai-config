@@ -1,9 +1,8 @@
 # CLAUDE.md sections
 
 Fill every `<<placeholder>>` from step 1, or delete the line when the project has no
-real answer. The agents and `brief` read these sections by heading, so keep the
-headings exactly as written. The sections stand on their own: they don't rely on the
-user's global CLAUDE.md, and take precedence where the two differ.
+real answer. `brief` reads these sections by heading, so keep the headings exactly as
+written.
 
 ```markdown
 ## Project facts
@@ -27,7 +26,8 @@ user's global CLAUDE.md, and take precedence where the two differ.
   covers, and commit only when all pass. Fix the cause; never weaken a check or a test's
   intent.
 - Before committing anything beyond a trivial change, run the `reviewer` agent without
-  asking, telling it the task and, when `/brief` set them, the current milestone's
+  asking. It starts without this file, so give it the task, the risk areas and
+  convention files named above, and, when `/brief` set them, the current milestone's
   done-conditions. Trivial means a typo, a config tweak, or a few lines outside the risk
   areas that change no public interface or rendered screen; when in doubt, it isn't.
   Resolve every blocking finding and re-run reviewer until none remain; answer a finding
@@ -36,11 +36,12 @@ user's global CLAUDE.md, and take precedence where the two differ.
 - When the change touches rendered UI, check it with `/run` while implementing; before
   review, save screenshots of the screens, states, and viewports its visual criteria
   name (agreed in `/brief`, or with the user otherwise), outside the repository, and
-  give reviewer the criteria and the paths.
+  give reviewer the criteria, the paths, and "Product character".
 - Long or multi-step tasks: propose `/brief`, which agrees the goal and done-conditions
   and produces a `/goal` condition that runs this loop for each milestone.
 - Implementation always stays in this conversation. Use the built-in `Explore` agent for
-  codebase search and `researcher` for the external APIs listed above.
+  codebase search and `researcher` for the external APIs listed above, giving it the
+  task, the libraries, and the manifest that pins them.
 ```
 
 Only for a project with a rendered UI, as its own section:

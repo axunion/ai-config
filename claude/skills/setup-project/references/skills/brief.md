@@ -17,7 +17,7 @@ needs to outlive it.
 If no task was given, ask for one. Read CLAUDE.md's "Project facts" and "Workflow"
 sections and `git status`/`git log`. Then, in parallel, run the built-in `Explore` agent
 on the code the task touches and, when it leans on an external API listed in "Project
-facts", the `researcher` agent.
+facts", the `researcher` agent, giving it what "Workflow" says to pass.
 
 ## 2. Agree the brief
 
@@ -61,8 +61,8 @@ clearly won't fit in one session, say so and propose a smaller first scope inste
   > For each milestone in order: write tests for its test-checked done-conditions
   > first, implement, capture the agreed screenshots with /run if it has visual
   > criteria, then run the checks CLAUDE.md's "Workflow" requires and the reviewer agent
-  > (given the milestone's done-conditions, visual criteria, and screenshot paths), and
-  > fix until, on the final code, every check passes and reviewer reports no blocking
+  > (given what "Workflow" says to pass, with this milestone's done-conditions), and fix
+  > until, on the final code, every check passes and reviewer reports no blocking
   > findings (a finding judged wrong is answered with the reason instead); commit; then
   > print
   > `Milestone <n> done: checks pass, reviewer no blocking findings, commit <sha>`.
