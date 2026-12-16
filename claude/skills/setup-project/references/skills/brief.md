@@ -17,7 +17,8 @@ needs to outlive it.
 If no task was given, ask for one. Read CLAUDE.md's "Project facts" and "Workflow"
 sections and `git status`/`git log`. Then, in parallel, run the built-in `Explore` agent
 on the code the task touches and, when it leans on an external API listed in "Project
-facts", the `researcher` agent, giving it what "Workflow" says to pass.
+facts", the `researcher` agent, giving it what "Workflow" says to pass. Where "Workflow"
+names another agent for research or review, use that one here and in the steps below.
 
 ## 2. Agree the brief
 

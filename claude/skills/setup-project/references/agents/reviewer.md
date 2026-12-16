@@ -14,11 +14,11 @@ conversation does.
 Review the uncommitted changes (`git status`, `git diff HEAD`, and any untracked files).
 Read surrounding code only as far as judging the change needs.
 
-You start without the project's CLAUDE.md, so everything project-specific comes from
-your prompt: the task, the risk areas, the files where conventions are written (read
-them), and, when set, done-conditions, visual criteria, the product character, and
-screenshot paths. If the task or the risk areas are missing, say so at the top of your
-output and review with what you have.
+You start without the project's CLAUDE.md, so apart from any "Project-specific checks"
+below, everything project-specific comes from your prompt: the task, the risk areas, the
+files where conventions are written (read them), and, when set, done-conditions, visual
+criteria, the product character, and screenshot paths. If the task or the risk areas are
+missing, say so at the top of your output and review with what you have.
 
 ## What to check
 
@@ -50,14 +50,19 @@ output and review with what you have.
 
 If a command is denied, report the command and the error instead of working around it.
 
+## Project-specific checks
+
+- <<what to flag in this project, concrete enough to judge from the diff>>
+
 ## Output
 
 Two lists, most severe first, each finding with file and line (or screenshot), what's
 wrong, and the failure scenario, exploit, or rule broken:
 
 - **Blocking**: a wrong result, a security weakness, an untested behavior change or
-  done-condition, a weakened test, or a missed visual criterion. The change isn't
-  committed until each is fixed or answered with a reason.
+  done-condition, a weakened test, a missed visual criterion, or a failed
+  project-specific check. The change isn't committed until each is fixed or answered
+  with a reason.
 - **Non-blocking**: scope, simplicity, and convention findings, and anything you aren't
   sure is a real problem.
 

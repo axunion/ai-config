@@ -4,6 +4,11 @@ Fill every `<<placeholder>>` from step 1, or delete the line when the project ha
 real answer. `brief` reads these sections by heading, so keep the headings exactly as
 written.
 
+Don't repeat what the project's CLAUDE.md or the files it points to already say: replace
+the value with a pointer to where it is written, and drop a "Workflow" line an existing
+rule already covers. Drop, too, the "Workflow" lines and phrases about what the project
+doesn't have, such as E2E, a rendered UI, or external APIs.
+
 ```markdown
 ## Project facts
 
@@ -20,28 +25,27 @@ written.
 
 ## Workflow
 
-- Every behavior change starts with a test that fails without it; then implement until
-  it passes. Before each commit, run the test, typecheck, and lint commands above in
-  full, not just the tests near the change, plus E2E when the change touches a flow it
-  covers, and commit only when all pass. Fix the cause; never weaken a check or a test's
-  intent.
-- Before committing anything beyond a trivial change, run the `reviewer` agent without
-  asking. It starts without this file, so give it the task, the risk areas and
-  convention files named above, and, when `/brief` set them, the current milestone's
-  done-conditions. Trivial means a typo, a config tweak, or a few lines outside the risk
-  areas that change no public interface or rendered screen; when in doubt, it isn't.
-  Resolve every blocking finding and re-run reviewer until none remain; answer a finding
-  you judge wrong with the reason instead of a change. Weigh non-blocking findings
-  yourself.
-- When the change touches rendered UI, check it with `/run` while implementing; before
-  review, save screenshots of the screens, states, and viewports its visual criteria
-  name (agreed in `/brief`, or with the user otherwise), outside the repository, and
-  give reviewer the criteria, the paths, and "Product character".
-- Long or multi-step tasks: propose `/brief`, which agrees the goal and done-conditions
-  and produces a `/goal` condition that runs this loop for each milestone.
-- Implementation always stays in this conversation. Use the built-in `Explore` agent for
-  codebase search and `researcher` for the external APIs listed above, giving it the
-  task, the libraries, and the manifest that pins them.
+- Start every behavior change with a test that fails without it. Commit only when the
+  checks above pass, including E2E when the change touches a flow it covers; never weaken
+  a check or a test to get there.
+- Before any non-trivial commit, run the `reviewer` agent without asking and resolve its
+  blocking findings. Pass it the task, the risk areas, the convention files, and any
+  done-conditions.
+- Check rendered UI changes with `/run`, and pass `reviewer` the screenshots (saved
+  outside the repository), the visual criteria, and "Product character".
+- Propose `/brief` for long or multi-step tasks.
+- Look up the external APIs above with the `researcher` agent, passing it the task, the
+  libraries, and the manifest that pins them.
+```
+
+Only for a project others work on, as its own section:
+
+```markdown
+## Conventions
+
+- Commits: <<message format and granularity>>
+- Language: <<language of code comments, commit messages, and docs>>
+- <<any other convention collaborators need>>
 ```
 
 Only for a project with a rendered UI, as its own section:
