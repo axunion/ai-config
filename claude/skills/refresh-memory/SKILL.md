@@ -28,8 +28,8 @@ Session transcripts and other data under `~/.claude/projects/`, other projects' 
 user-level files stay unopened. Instruction files are audited with `/doctor prompt-audit`.
 
 How memory loads, from https://code.claude.com/docs/en/memory: the first 200 lines or 25 KB
-of `MEMORY.md` load at startup, and topic files load when Claude reads them. The format each file should follow is the one the
-session's system prompt specifies.
+of `MEMORY.md` load at startup, and topic files load when Claude reads them. The format
+each file should follow is the one the session's system prompt specifies.
 
 ## What to look for
 
@@ -62,9 +62,9 @@ Read every file whole; one file can hold several findings.
 6. **Contradictions** between memory files, or between memory and `CLAUDE.md`. Name both
    sides. If one is clearly outdated, mark it `stale`; otherwise it's a judgment call.
 7. **Wrong home.** Memory is personal, machine-local, and read only by the main session, not
-   by subagents. A rule the whole team needs belongs
-   in `CLAUDE.md`, a multi-step procedure in a skill, a rule that must hold every time in a
-   hook. Moving it changes files outside memory, so report it as a judgment call with the target.
+   by subagents. A rule the whole team needs belongs in `CLAUDE.md` or `.claude/rules/`, a
+   multi-step procedure in a skill, a rule that must hold every time in a hook. Moving it
+   changes files outside memory, so report it as a judgment call with the target.
 
 For each finding record the file, the quoted text, the item number, one line of why, and the
 action — or none for a judgment call, which is reported but never applied.
