@@ -25,9 +25,8 @@ doesn't have, such as E2E, a rendered UI, or external APIs.
 
 ## Workflow
 
-- Start every behavior change with a test that fails without it. Commit only when the
-  checks above pass, including E2E when the change touches a flow it covers; never weaken
-  a check or a test to get there.
+- Commit only when the checks above pass, including E2E when the change touches a flow
+  it covers; never weaken a check or a test to get there.
 - Before any non-trivial commit, run the `reviewer` agent without asking and resolve its
   blocking findings. Pass it the task, the risk areas, the convention files, and any
   done-conditions.
@@ -38,7 +37,8 @@ doesn't have, such as E2E, a rendered UI, or external APIs.
   libraries, and the manifest that pins them.
 ```
 
-Only for a project others work on, as its own section:
+Only for a project others work on, as its own section, leaving out a line that a file
+copied into `.claude/rules/` already covers:
 
 ```markdown
 ## Conventions

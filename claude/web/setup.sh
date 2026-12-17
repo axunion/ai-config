@@ -1,7 +1,7 @@
 #!/bin/bash
 # Setup script for the Claude Code on the web environment (claude.ai/code).
-# Paste this whole file into the environment settings. CLAUDE.md is fetched from this
-# public repository, so it stays in sync without a copy here.
+# Paste this whole file into the environment settings. CLAUDE.md and the rules are
+# fetched from this public repository, so they stay in sync without a copy here.
 set -euo pipefail
 
 NODE_MAJOR=26
@@ -38,6 +38,7 @@ mkdir -p "$HOME/.claude"
 # Only the language setting is mirrored from the personal settings.json.
 echo '{ "language": "Japanese" }' > "$HOME/.claude/settings.json"
 # A failed fetch only warns, so the session still starts without the global rules.
-curl -fsSL https://raw.githubusercontent.com/axunion/ai-config/main/claude/CLAUDE.md \
-  -o "$HOME/.claude/CLAUDE.md" ||
-  echo "warning: could not fetch CLAUDE.md; the session runs without the global rules" >&2
+curl -fsSL https://codeload.github.com/axunion/ai-config/tar.gz/main |
+  tar -xz -C "$HOME/.claude" --strip-components=2 \
+    ai-config-main/claude/CLAUDE.md ai-config-main/claude/rules ||
+  echo "warning: could not fetch the global rules; the session runs without them" >&2

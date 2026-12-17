@@ -10,7 +10,7 @@ This skill writes the project's own working setup — its commands, risk areas, 
 conventions, and agents — and keeps it in the repository, so Claude works from the same
 rules whoever runs it and long tasks can run autonomously. The written files stand on
 their own rather than relying on the user's global CLAUDE.md, which collaborators don't
-have, and take precedence where the two differ.
+have.
 
 The setup rests on five things:
 
@@ -41,6 +41,7 @@ The setup rests on five things:
 | `.claude/agents/reviewer.md` | `references/agents/reviewer.md`, with "Project-specific checks" filled in | always |
 | `.claude/agents/researcher.md` | `references/agents/researcher.md`, verbatim | always |
 | `.claude/skills/brief/SKILL.md` | `references/skills/brief.md`, verbatim | always |
+| `.claude/rules/<name>.md` | `~/.claude/rules/<name>.md`, verbatim | for a project others work on, each file the user accepts |
 
 "Always" gives way when the user keeps an existing agent or skill with the same role
 (step 2).
@@ -77,9 +78,9 @@ Read, don't assume:
 - Whether others work on the project or soon will; ask the user if it isn't clear. If so,
   the conventions they need that aren't written down yet: commit message format and
   granularity, the language of code comments and docs, and the like. Take them from what
-  the git history and existing files consistently show. Where those show nothing, offer
-  the matching rule from the user's global CLAUDE.md as a candidate, never personal
-  preferences such as chat language or when to ask before committing.
+  the git history and existing files consistently show. Where those show nothing on a
+  topic a file in `~/.claude/rules/` covers, offer that file whole instead. The user's
+  global CLAUDE.md holds only personal rules; never carry them into the project.
 - External libraries whose API is fast-moving or easy to misremember.
 - The existing CLAUDE.md, `.claude/agents/`, `.claude/skills/`, and `.claude/rules/`,
   read in full.
@@ -106,7 +107,8 @@ content into the new section.
 
 If an existing agent or skill already fills the role of `reviewer`, `researcher`, or
 `brief`, including one at the same path that didn't come from these templates, show both
-and let the user choose which to use.
+and let the user choose which to use. Likewise for a rule file at the same path as one in
+`~/.claude/rules/` whose content differs from it.
 
 When files or sections this skill owns already exist, list every project-specific item
 the new draft drops or changes — a check, a convention, a fact, a line of "Product
@@ -117,8 +119,9 @@ rules whose evidence is gone or that look left over from an earlier setup.
 Let the user accept or decline each of these individually:
 
 - Project-specific checks for `reviewer`, with their evidence.
-- Conventions, each marked as coming from the repository or from the user's global
-  CLAUDE.md, so the user can drop what shouldn't bind collaborators.
+- Conventions taken from the repository.
+- Files from `~/.claude/rules/`, so the user can drop what shouldn't bind collaborators.
+  Declining one the project already has a copy of deletes that copy.
 - Project-specific files, with their evidence, path, and contents.
 
 If no git hook or CI runs the checks, or none scans for secrets, recommend adding them;
@@ -136,15 +139,17 @@ would change and write nothing.
 - Delete only the files whose deletion the user accepted.
 - Where the user kept an existing agent or skill, skip that template and name the existing
   one in "Workflow" instead.
-- Write the accepted project-specific files, under names the templates don't use. State
-  when to use a skill or agent in its own `description`, not in "Workflow", which the
-  next run overwrites.
+- Copy the accepted files from `~/.claude/rules/` verbatim, under the same names, so the
+  user's own copy and the project's never disagree.
+- Write the accepted project-specific files, under names the templates and
+  `~/.claude/rules/` don't use. State when to use a skill or agent in its own
+  `description`, not in "Workflow", which the next run overwrites.
 
 ## 4. Check
 
 - Every command in "Project facts" exists; run the cheap ones (typecheck, lint) once to
   confirm they work.
 - No `<<placeholder>>` is left in CLAUDE.md or `reviewer.md`, and the written sections
-  neither repeat nor contradict the rest of CLAUDE.md.
+  neither repeat nor contradict the rest of CLAUDE.md or the copied rule files.
 - Frontmatter in the copied and newly written files is intact, and every agent and skill
   "Workflow" names exists in `.claude/` or is built in.
