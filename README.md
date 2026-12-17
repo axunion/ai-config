@@ -13,7 +13,24 @@ private dotfiles repository.
 - `web/setup.sh`: setup script for Claude Code on the web; paste it into the
   environment settings. It fetches `CLAUDE.md` and `rules/` from this repository.
 
-On a local machine, symlink `CLAUDE.md`, `rules/`, and each skill directory into
-`~/.claude` (`~/.claude/CLAUDE.md`, `~/.claude/rules`, `~/.claude/skills/<name>`) so
-edits here take effect directly. After changing `rules/`, rerun `setup-project` in
-projects that copied them.
+### Set up a machine
+
+Clone this repository and symlink its files into `~/.claude`, so edits here take effect
+directly:
+
+```sh
+git clone git@github.com:axunion/ai-config.git ~/dev/projects/ai-config
+cd ~/dev/projects/ai-config
+mkdir -p ~/.claude/skills
+ln -s "$PWD/claude/CLAUDE.md" ~/.claude/CLAUDE.md
+ln -s "$PWD/claude/rules" ~/.claude/rules
+# Rerun this line after adding a skill.
+for d in claude/skills/*/; do ln -sfn "$PWD/${d%/}" ~/.claude/skills/; done
+```
+
+`ln -s` refuses to replace an existing file; move one aside first if it is there.
+`settings.json` and the status line come from the dotfiles repository.
+
+### After changing rules/
+
+Rerun `setup-project` in projects that copied the changed files.
