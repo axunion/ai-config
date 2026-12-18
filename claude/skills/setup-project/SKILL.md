@@ -44,7 +44,7 @@ Sources are under `assets/` in this skill's directory, not in the project.
 | `.claude/rules/product-character.md` | `assets/rules/product-character.md`, filled in | for a rendered UI |
 | `.claude/rules/<name>.md` | `assets/rules/{commits,docs,language,testing}.md`, verbatim | each file the user accepts |
 | `.claude/agents/reviewer.md` | `assets/agents/reviewer.md`, with "Project-specific checks" filled in | always |
-| `.claude/agents/researcher.md` | `assets/agents/researcher.md`, verbatim | always |
+| `.claude/agents/researcher.md` | `assets/agents/researcher.md`, verbatim | when the project facts list external APIs |
 | `.claude/skills/brief/SKILL.md` | `assets/skills/brief.md`, verbatim | always |
 
 "Always" gives way when the user keeps an existing agent or skill with the same role
@@ -80,8 +80,9 @@ Read, don't assume:
 - The conventions that shape the code and history but aren't written down yet: commit
   message format and granularity, the language of code comments and docs, and the like.
   Take them from what the git history and existing files consistently show. Where those
-  show nothing on a topic a verbatim rule covers, offer that rule whole instead. The
-  user's global CLAUDE.md holds only personal rules; never carry them into the project.
+  show nothing on a topic a verbatim rule covers, offer that rule whole instead; offer
+  `testing.md` only when the project has a test command. The user's global CLAUDE.md
+  holds only personal rules; never carry them into the project.
 - External libraries whose API is fast-moving or easy to misremember.
 - Checks for `reviewer`'s "Project-specific checks": concrete mistakes this project is
   prone to, each backed by the code or by past fixes in the git history. Leave out what
@@ -137,9 +138,9 @@ would change and write nothing.
 
 ## 3. Write
 
-- Write the filled-in files and copy `researcher` and `brief` verbatim. Copy `reviewer`
-  with the accepted checks filled in, or without the "Project-specific checks" section
-  when there are none.
+- Write the filled-in files and copy `brief`, and `researcher` when included, verbatim.
+  Copy `reviewer` with the accepted checks filled in, or without the "Project-specific
+  checks" section when there are none.
 - Copy the accepted verbatim rules under the same names, so a later run replaces them
   whole and the diff shows exactly what changed.
 - Where the user kept an existing agent or skill, skip that template and name the existing
