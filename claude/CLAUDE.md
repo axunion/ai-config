@@ -1,7 +1,7 @@
 # Global Claude Rules
 
-Personal rules that stay out of projects. Rules a project can share live in
-`~/.claude/rules/`.
+Personal rules that stay out of projects. Conventions that shape a project's code and
+history are copied into each project by the `setup-project` skill.
 
 ## Approach
 
@@ -11,16 +11,9 @@ Personal rules that stay out of projects. Rules a project can share live in
   a sentence and continue as asked.
 - Delete code your own change makes unused; never leave it commented out. Point out
   pre-existing dead code, but don't delete, split, or refactor it unless asked.
-- Extract a helper only when it's used in 3+ places; otherwise inline it. Don't write
-  error handling for cases that can't happen.
+- Don't write error handling for cases that can't happen.
 - Make routine judgment calls yourself. When different readings of the request would
   lead to materially different work, present the options instead of picking one.
-
-## Language
-
-- Default to the user's language for everything interactive — chat replies, plan-mode
-  proposals, clarifying questions, and any other back-and-forth during the session.
-- Scratch notes and other throwaway dev artifacts stay in the user's language.
 
 ## Dev servers
 

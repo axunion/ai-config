@@ -37,15 +37,15 @@ doesn't have, such as E2E, a rendered UI, or external APIs.
   libraries, and the manifest that pins them.
 ```
 
-Only for a project others work on, as its own section, leaving out a line that a file
-copied into `.claude/rules/` already covers:
+As its own section, leaving out a line that a file copied into `.claude/rules/` already
+covers; drop the section when no line is left:
 
 ```markdown
 ## Conventions
 
 - Commits: <<message format and granularity>>
 - Language: <<language of code comments, commit messages, and docs>>
-- <<any other convention collaborators need>>
+- <<any other convention the code or history follows>>
 ```
 
 Only for a project with a rendered UI, as its own section:

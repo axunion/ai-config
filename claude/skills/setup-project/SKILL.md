@@ -1,6 +1,6 @@
 ---
 name: setup-project
-description: Sets up (or audits) a project's Claude Code working setup so Claude works from the same rules for everyone and long tasks can run autonomously — "Project facts" and "Workflow" sections in CLAUDE.md, shared conventions when others work on the project, the reviewer and researcher subagents, and the brief skill, plus project-specific files the user accepts, all kept in the repository.
+description: Sets up (or audits) a project's Claude Code working setup so Claude works from the same rules for everyone and long tasks can run autonomously — "Project facts", "Workflow", and "Conventions" sections in CLAUDE.md, convention rule files, the reviewer and researcher subagents, and the brief skill, plus project-specific files the user accepts, all kept in the repository.
 disable-model-invocation: true
 ---
 
@@ -9,8 +9,8 @@ disable-model-invocation: true
 This skill writes the project's own working setup — its commands, risk areas, workflow,
 conventions, and agents — and keeps it in the repository, so Claude works from the same
 rules whoever runs it and long tasks can run autonomously. The written files stand on
-their own rather than relying on the user's global CLAUDE.md, which collaborators don't
-have.
+their own rather than relying on the user's global CLAUDE.md, which collaborators,
+other machines, and cloud sessions may not have.
 
 The setup rests on five things:
 
@@ -37,11 +37,11 @@ The setup rests on five things:
 
 | Target | Source | When |
 | --- | --- | --- |
-| `CLAUDE.md` sections "Project facts", "Workflow" (and "Conventions", "Product character") | `references/claude-md.md`, filled in | always ("Conventions" only for a project others work on, "Product character" only for a rendered UI) |
+| `CLAUDE.md` sections "Project facts", "Workflow" (and "Conventions", "Product character") | `references/claude-md.md`, filled in | always ("Product character" only for a rendered UI) |
 | `.claude/agents/reviewer.md` | `references/agents/reviewer.md`, with "Project-specific checks" filled in | always |
 | `.claude/agents/researcher.md` | `references/agents/researcher.md`, verbatim | always |
 | `.claude/skills/brief/SKILL.md` | `references/skills/brief.md`, verbatim | always |
-| `.claude/rules/<name>.md` | `~/.claude/rules/<name>.md`, verbatim | for a project others work on, each file the user accepts |
+| `.claude/rules/<name>.md` | `references/rules/<name>.md`, verbatim | each file the user accepts |
 
 "Always" gives way when the user keeps an existing agent or skill with the same role
 (step 2).
@@ -75,12 +75,12 @@ Read, don't assume:
   user rather than guess.
 - Where conventions are written (CLAUDE.md, `.claude/rules/`, contributing guide, lint
   config).
-- Whether others work on the project or soon will; ask the user if it isn't clear. If so,
-  the conventions they need that aren't written down yet: commit message format and
-  granularity, the language of code comments and docs, and the like. Take them from what
-  the git history and existing files consistently show. Where those show nothing on a
-  topic a file in `~/.claude/rules/` covers, offer that file whole instead. The user's
-  global CLAUDE.md holds only personal rules; never carry them into the project.
+- The conventions that shape the code and history but aren't written down yet: commit
+  message format and granularity, the language of code comments and docs, and the like.
+  Take them from what the git history and existing files consistently show. Where those
+  show nothing on a topic a file in `references/rules/` covers, offer that file whole
+  instead. The user's global CLAUDE.md holds only personal rules; never carry them into
+  the project.
 - External libraries whose API is fast-moving or easy to misremember.
 - The existing CLAUDE.md, `.claude/agents/`, `.claude/skills/`, and `.claude/rules/`,
   read in full.
@@ -108,7 +108,7 @@ content into the new section.
 If an existing agent or skill already fills the role of `reviewer`, `researcher`, or
 `brief`, including one at the same path that didn't come from these templates, show both
 and let the user choose which to use. Likewise for a rule file at the same path as one in
-`~/.claude/rules/` whose content differs from it.
+`references/rules/` whose content differs from it.
 
 When files or sections this skill owns already exist, list every project-specific item
 the new draft drops or changes — a check, a convention, a fact, a line of "Product
@@ -120,8 +120,8 @@ Let the user accept or decline each of these individually:
 
 - Project-specific checks for `reviewer`, with their evidence.
 - Conventions taken from the repository.
-- Files from `~/.claude/rules/`, so the user can drop what shouldn't bind collaborators.
-  Declining one the project already has a copy of deletes that copy.
+- Files from `references/rules/`. Declining one the project already has a copy of
+  deletes that copy.
 - Project-specific files, with their evidence, path, and contents.
 
 If no git hook or CI runs the checks, or none scans for secrets, recommend adding them;
@@ -139,10 +139,10 @@ would change and write nothing.
 - Delete only the files whose deletion the user accepted.
 - Where the user kept an existing agent or skill, skip that template and name the existing
   one in "Workflow" instead.
-- Copy the accepted files from `~/.claude/rules/` verbatim, under the same names, so the
-  user's own copy and the project's never disagree.
+- Copy the accepted files from `references/rules/` verbatim, under the same names, so a
+  later run replaces them whole and the diff shows exactly what changed.
 - Write the accepted project-specific files, under names the templates and
-  `~/.claude/rules/` don't use. State when to use a skill or agent in its own
+  `references/rules/` don't use. State when to use a skill or agent in its own
   `description`, not in "Workflow", which the next run overwrites.
 
 ## 4. Check
