@@ -2,6 +2,8 @@
 
 Commit history is the record an AI reads later to trace what was done and why.
 
+- Commit unasked only on long autonomous tasks; otherwise wait for the user.
+- Push once the user approves.
 - Make one commit per feature, not per request.
 - Keep secrets (`*.key`, `*.pem`, `credentials*`) out of commits.
 - Let hooks run on every commit; when one fails, fix the cause and commit again.
