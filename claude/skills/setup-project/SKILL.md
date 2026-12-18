@@ -1,6 +1,6 @@
 ---
 name: setup-project
-description: Sets up (or audits) a project's Claude Code working setup so Claude works from the same rules for everyone and long tasks can run autonomously — "Project facts", "Workflow", and "Conventions" sections in CLAUDE.md, convention rule files, the reviewer and researcher subagents, and the brief skill, plus project-specific files the user accepts, all kept in the repository.
+description: Sets up (or audits) a project's Claude Code working setup so Claude works from the same rules for everyone and long tasks can run autonomously — project facts, workflow, and convention rule files, the reviewer and researcher subagents, and the brief skill, plus project-specific files the user accepts, all kept in the repository.
 disable-model-invocation: true
 ---
 
@@ -12,19 +12,21 @@ rules whoever runs it and long tasks can run autonomously. The written files sta
 their own rather than relying on the user's global CLAUDE.md, which collaborators,
 other machines, and cloud sessions may not have.
 
-The setup rests on five things:
+The setup lives in files under `.claude/`; CLAUDE.md stays the project's own. The setup
+rests on five things:
 
-- **Facts live in one place**: the "Project facts" section of CLAUDE.md, which the main
-  conversation always loads. `brief` reads it there. The agents start without CLAUDE.md
-  (`omitClaudeMd`) and get what they need in the delegation prompt, as "Workflow"
-  directs, so their definitions stand on their own. `researcher` and `brief` work the
-  same way in every project, so they are copied verbatim. What counts as a mistake does
+- **Facts live in one place**: `.claude/rules/project-facts.md`, which the main
+  conversation always loads. `brief` reads it there. The agents don't rely on the
+  project's instruction files: `omitClaudeMd` drops CLAUDE.md, and the docs leave open
+  whether rules still load. They get what they need in the delegation prompt, as the
+  workflow rule directs, so their definitions stand on their own. `researcher` and
+  `brief` work the same way in every project, so they are copied verbatim. What counts as a mistake does
   differ, so `reviewer` also carries a "Project-specific checks" section, which applies
   even when the delegation prompt leaves something out.
-- **What the project already says wins**: the sections add only what is missing and point
+- **What the project already says wins**: the files add only what is missing and point
   to the rest, so no rule is written twice and left to drift. This covers only what the
   project wrote itself, not what an earlier run of this skill left behind.
-- **Every run starts over**: the files and sections in the table below are derived again
+- **Every run starts over**: the files in the table below are derived again
   from the repository as it is now. Earlier output is a source of candidates, never a
   reason to keep something, so instructions don't pile up from run to run.
 - **Checks belong to the repository**: the main conversation runs them before every
@@ -37,7 +39,10 @@ The setup rests on five things:
 
 | Target | Source | When |
 | --- | --- | --- |
-| `CLAUDE.md` sections "Project facts", "Workflow" (and "Conventions", "Product character") | `references/claude-md.md`, filled in | always ("Product character" only for a rendered UI) |
+| `.claude/rules/project-facts.md` | `references/templates/project-facts.md`, filled in | always |
+| `.claude/rules/workflow.md` | `references/templates/workflow.md`, trimmed | always |
+| `.claude/rules/conventions.md` | `references/templates/conventions.md`, filled in | when a convention is left after the copied rules |
+| `.claude/rules/product-character.md` | `references/templates/product-character.md`, filled in | for a rendered UI |
 | `.claude/agents/reviewer.md` | `references/agents/reviewer.md`, with "Project-specific checks" filled in | always |
 | `.claude/agents/researcher.md` | `references/agents/researcher.md`, verbatim | always |
 | `.claude/skills/brief/SKILL.md` | `references/skills/brief.md`, verbatim | always |
@@ -56,6 +61,13 @@ so neither gets a project agent of its own. Review is a project agent rather tha
 built-in `/code-review`, because the gate needs the task, done-conditions, visual
 criteria, and screenshots passed in and a blocking/non-blocking verdict; the built-in
 review runs at PR time through `/ship`.
+
+Fill every `<<placeholder>>` from step 1, or delete the line when the project has no real
+answer. Don't repeat what CLAUDE.md or the files it points to already say: replace the
+value with a pointer to where it is written. Leave out a conventions line a copied rule
+already covers, a workflow line an existing rule already covers, and the workflow lines
+and phrases about what the project doesn't have, such as E2E, a rendered UI, or external
+APIs. Keep the file names exactly as written: `brief` and the workflow rule refer to them.
 
 ## 1. Learn the project
 
@@ -86,7 +98,7 @@ Read, don't assume:
   read in full.
 - Checks for `reviewer`'s "Project-specific checks": concrete mistakes this project is
   prone to, each backed by the code or by past fixes in the git history. Leave out what
-  "Project facts", a written convention, or the template's general checks already cover.
+  the project facts, a written convention, or the template's general checks already cover.
   Finding none is a normal result.
 - Candidates for project-specific files, each backed by evidence in the repository or its
   git history and not covered by an existing file: a multi-step procedure that recurs
@@ -96,23 +108,24 @@ Read, don't assume:
 
 ## 2. Confirm
 
-Show the drafted CLAUDE.md sections in full and list every file to create, replace,
-delete, or leave alone. Files this skill owns (the paths in the table above, and CLAUDE.md
-sections with the same headings) are replaced whole. Anything else — other agents or
-skills, other CLAUDE.md sections — is left untouched unless the user agrees to a change.
+Show the drafted filled-in files in full and list every file to create, replace, delete,
+or leave alone. Files this skill owns (the paths in the table above) are replaced whole.
+Anything else — CLAUDE.md, other agents, skills, or rules — is left untouched unless the
+user agrees to a change.
 Where an existing rule conflicts with the new setup, show both and let the user choose; by
-default the existing rule stands and the new section is adjusted to it. A section the
-project wrote itself under one of these headings counts as existing rules too: carry its
-content into the new section.
+default the existing rule stands and the new file is adjusted to it. CLAUDE.md sections
+headed "Project facts", "Workflow", "Conventions", or "Product character" duplicate the
+new files: propose removing them, and carry what they hold that the repository can't
+show into the new files.
 
 If an existing agent or skill already fills the role of `reviewer`, `researcher`, or
 `brief`, including one at the same path that didn't come from these templates, show both
 and let the user choose which to use. Likewise for a rule file at the same path as one in
 `references/rules/` whose content differs from it.
 
-When files or sections this skill owns already exist, list every project-specific item
-the new draft drops or changes — a check, a convention, a fact, a line of "Product
-character" — with the reason. The user names the ones to keep, such as a decision the
+When files this skill owns already exist, list every project-specific item the new
+draft drops or changes — a check, a convention, a fact, a line of the product character
+— with the reason. The user names the ones to keep, such as a decision the
 repository can't show; the rest go. Separately, propose deleting agents, skills, and
 rules whose evidence is gone or that look left over from an earlier setup.
 
@@ -132,24 +145,24 @@ would change and write nothing.
 
 ## 3. Write
 
-- Put the filled-in sections into CLAUDE.md, replacing earlier versions of the same
-  sections whole rather than merging into them.
+- Write the filled-in files, replacing earlier versions whole rather than merging into
+  them, and remove the CLAUDE.md sections whose removal the user accepted.
 - Copy `researcher` and `brief` verbatim. Copy `reviewer` with the accepted checks filled
   in, or without the "Project-specific checks" section when there are none.
 - Delete only the files whose deletion the user accepted.
 - Where the user kept an existing agent or skill, skip that template and name the existing
-  one in "Workflow" instead.
+  one in the workflow rule instead.
 - Copy the accepted files from `references/rules/` verbatim, under the same names, so a
   later run replaces them whole and the diff shows exactly what changed.
 - Write the accepted project-specific files, under names the templates and
   `references/rules/` don't use. State when to use a skill or agent in its own
-  `description`, not in "Workflow", which the next run overwrites.
+  `description`, not in the workflow rule, which the next run overwrites.
 
 ## 4. Check
 
-- Every command in "Project facts" exists; run the cheap ones (typecheck, lint) once to
+- Every command in the project facts exists; run the cheap ones (typecheck, lint) once to
   confirm they work.
-- No `<<placeholder>>` is left in CLAUDE.md or `reviewer.md`, and the written sections
-  neither repeat nor contradict the rest of CLAUDE.md or the copied rule files.
+- No `<<placeholder>>` is left in the written files, and they neither repeat nor
+  contradict CLAUDE.md or each other.
 - Frontmatter in the copied and newly written files is intact, and every agent and skill
-  "Workflow" names exists in `.claude/` or is built in.
+  the workflow rule names exists in `.claude/` or is built in.
