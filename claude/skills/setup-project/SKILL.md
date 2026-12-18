@@ -123,18 +123,15 @@ can't show; the rest go. An earlier version of this skill wrote CLAUDE.md sectio
 the same way and propose removing them. Separately, propose deleting agents, skills, and
 rules whose evidence is gone or that look left over from an earlier setup.
 
-Let the user accept or decline each of these individually:
-
-- Project-specific checks for `reviewer`, with their evidence.
-- Conventions taken from the repository.
-- Verbatim rules. Declining one the project already has a copy of deletes that copy.
-- Project-specific files, with their evidence, path, and contents.
+Checks for `reviewer`, conventions, verbatim rules, and project-specific files go into the
+draft with their evidence, without a question each; the user drops any of them when
+signing off. Dropping a verbatim rule the project already has a copy of deletes that copy.
 
 If no git hook or CI runs the checks, or none scans for secrets, recommend adding them;
 that is separate work outside this skill.
 
-Write nothing before the user signs off. In audit mode, stop after this step: report what
-would change and write nothing.
+Write nothing before the user signs off on the whole draft. In audit mode, stop after
+this step: report what would change and write nothing.
 
 ## 3. Write
 
