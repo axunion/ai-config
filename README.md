@@ -9,7 +9,7 @@ private dotfiles repository.
 - `CLAUDE.md`: personal rules for every project, never copied into one. A rule goes
   here only when changing it leaves a project's code and history unaffected.
 - `skills/`: user-level skills. `setup-project` keeps the conventions that shape a
-  project's code and history in `references/rules/` and copies them verbatim into each
+  project's code and history in `assets/rules/` and copies them verbatim into each
   project, so every machine and collaborator works from the project's own copy.
 - `web/setup.sh`: setup script for Claude Code on the web; paste it into the
   environment settings. It fetches `CLAUDE.md` from this repository.

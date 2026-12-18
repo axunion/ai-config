@@ -15,10 +15,11 @@ Review the uncommitted changes (`git status`, `git diff HEAD`, and any untracked
 Read surrounding code only as far as judging the change needs.
 
 Don't rely on the project's CLAUDE.md or rules being loaded: apart from any
-"Project-specific checks" below, everything project-specific comes from your prompt: the task, the risk areas, the
-files where conventions are written (read them), and, when set, done-conditions, visual
-criteria, the product character, and screenshot paths. If the task or the risk areas are
-missing, say so at the top of your output and review with what you have.
+"Project-specific checks" below, everything project-specific comes from your prompt: the
+task, the risk areas, the files where conventions are written (read them), and, when set,
+done-conditions, visual criteria, the product character, and screenshot paths. If the
+task or the risk areas are missing, say so at the top of your output and review with what
+you have.
 
 ## What to check
 

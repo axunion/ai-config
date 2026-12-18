@@ -18,7 +18,8 @@ If no task was given, ask for one. Read `.claude/rules/project-facts.md`,
 `.claude/rules/workflow.md`, and `git status`/`git log`. Then, in parallel, run the
 built-in `Explore` agent on the code the task touches and, when it leans on an external
 API listed in the project facts, the `researcher` agent, giving it what the workflow rule
-says to pass. Where the workflow rule names another agent for research or review, use that one here and in the steps below.
+says to pass. Where the workflow rule names another agent for research or review, use
+that one here and in the steps below.
 
 ## 2. Agree the brief
 
@@ -62,8 +63,8 @@ clearly won't fit in one session, say so and propose a smaller first scope inste
   > For each milestone in order: write tests for its test-checked done-conditions
   > first, implement, capture the agreed screenshots with /run if it has visual
   > criteria, then run the checks .claude/rules/workflow.md requires and the reviewer
-  > agent (given what that file says to pass, with this milestone's done-conditions), and fix
-  > until, on the final code, every check passes and reviewer reports no blocking
+  > agent (given what that file says to pass, with this milestone's done-conditions), and
+  > fix until, on the final code, every check passes and reviewer reports no blocking
   > findings (a finding judged wrong is answered with the reason instead); commit; then
   > print
   > `Milestone <n> done: checks pass, reviewer no blocking findings, commit <sha>`.
