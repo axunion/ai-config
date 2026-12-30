@@ -1,0 +1,6 @@
+{
+  "name": "axu",
+  "description": "Sets up a project's working conventions, review agents, and planning skill",
+  "author": { "name": "axunion" },
+  "repository": "https://github.com/axunion/ai-config"
+}

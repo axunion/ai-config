@@ -1,0 +1,12 @@
+{
+  "name": "axunion",
+  "description": "Personal Claude Code plugins by axunion",
+  "owner": { "name": "axunion" },
+  "plugins": [
+    {
+      "name": "axu",
+      "source": "./claude/plugin",
+      "description": "Sets up a project's working conventions, review agents, and planning skill"
+    }
+  ]
+}
