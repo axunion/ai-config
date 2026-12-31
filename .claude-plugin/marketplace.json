@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "axu",
-      "source": "./claude/plugin",
+      "source": "./claude/plugins/axu",
       "description": "Sets up a project's working conventions, review agents, and planning skill"
     }
   ]

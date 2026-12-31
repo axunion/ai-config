@@ -8,7 +8,7 @@ private dotfiles repository.
 
 - `CLAUDE.md`: personal rules for every project, never copied into one. A rule goes
   here only when changing it leaves a project's code and history unaffected.
-- `plugin/`: the `axu` plugin, listed in `.claude-plugin/marketplace.json` at the
+- `plugins/axu/`: the `axu` plugin, listed in `.claude-plugin/marketplace.json` at the
   repository root. It has its own directory so that installing it doesn't also ship the
   personal `CLAUDE.md`. Its `setup-project` skill keeps the conventions that shape a
   project's code and history in `assets/rules/` and copies them verbatim into each
