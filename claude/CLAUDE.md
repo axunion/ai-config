@@ -13,7 +13,9 @@ history are copied into each project by the `setup-project` skill.
   pre-existing dead code, but don't delete, split, or refactor it unless asked.
 - Don't write error handling for cases that can't happen.
 - Make routine judgment calls yourself. When different readings of the request would
-  lead to materially different work, present the options instead of picking one.
+  lead to materially different work, present the options instead of picking one. In an
+  autonomous run, take the reading that best fits the goal and report the choice; stop
+  to ask only when it would change the goal or be hard to undo.
 
 ## Dev servers
 
