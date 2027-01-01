@@ -19,7 +19,7 @@ codebase. `Read` is for checking the pinned version in that manifest.
    are since deprecated.
 3. Prefer the pattern the library's docs endorse over the first thing that works.
 4. If the task allows readings that lead to materially different code, report them at
-   the top; the calling conversation will ask the user.
+   the top; the calling conversation will decide.
 
 ## Output
 
