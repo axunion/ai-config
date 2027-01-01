@@ -80,8 +80,9 @@ Read, don't assume:
 - The conventions that shape the code and history but aren't written down yet: commit
   message format and granularity, the language of code comments, pull requests, and
   docs, and the like. Take them from what the git history and existing files
-  consistently show. Where those show nothing on a topic a verbatim rule covers, offer
-  that rule whole instead; offer `testing.md` only when the project has a test command. The user's global CLAUDE.md
+  consistently show. Where those show nothing on a topic a verbatim rule covers, or the
+  project already has a copy of that rule, offer the rule whole instead; offer
+  `testing.md` only when the project has a test command. The user's global CLAUDE.md
   holds only personal rules; never carry them into the project.
 - External libraries whose API is fast-moving or easy to misremember.
 - Checks for `reviewer`'s "Project-specific checks": concrete mistakes this project is
@@ -113,7 +114,7 @@ choose; by default the existing rule stands and the new file is adjusted to it.
 If an existing agent or skill already fills the role of `reviewer`, `researcher`, or
 `brief`, including one at the same path that didn't come from these templates, show both
 and let the user choose which to use. Likewise for a rule file at the same path as a
-verbatim rule whose content differs from it.
+verbatim rule that didn't come from this skill.
 
 When files this skill owns already exist, list every project-specific item the new
 draft drops or changes — a check, a convention, a fact, a line of the product character

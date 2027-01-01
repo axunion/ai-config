@@ -53,5 +53,6 @@ and `/reload-plugins` picks up edits.
 
 ### After changing setup-project's rules
 
-Rerun `setup-project` in a project when you next work on it; the diff of its
-`.claude/rules/` shows what changed.
+Copy a changed `commits.md`, `docs.md`, or `language.md` into this repository's own
+`.claude/rules/`. In other projects, update the plugin and rerun `setup-project` when you
+next work on them; the diff of `.claude/rules/` shows what changed.
