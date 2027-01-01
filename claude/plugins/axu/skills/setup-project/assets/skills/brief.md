@@ -71,6 +71,6 @@ clearly won't fit in one session, say so and propose a smaller first scope inste
   > Done when every milestone has printed that line. If a decision would change the goal
   > or constraints, stop and ask.
 
-- **After the run**, to take it to a merged PR: `/ship`.
+- **After the run**, to have the PR reviewed and watched until it is merged: `/ship`.
 
 End with the human checkpoints the user will need to look at once the run finishes.
