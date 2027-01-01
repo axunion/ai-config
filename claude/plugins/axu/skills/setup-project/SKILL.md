@@ -78,10 +78,10 @@ Read, don't assume:
 - The existing CLAUDE.md, `.claude/agents/`, `.claude/skills/`, and `.claude/rules/`, read
   in full, and any other place conventions are written (contributing guide, lint config).
 - The conventions that shape the code and history but aren't written down yet: commit
-  message format and granularity, the language of code comments and docs, and the like.
-  Take them from what the git history and existing files consistently show. Where those
-  show nothing on a topic a verbatim rule covers, offer that rule whole instead; offer
-  `testing.md` only when the project has a test command. The user's global CLAUDE.md
+  message format and granularity, the language of code comments, pull requests, and
+  docs, and the like. Take them from what the git history and existing files
+  consistently show. Where those show nothing on a topic a verbatim rule covers, offer
+  that rule whole instead; offer `testing.md` only when the project has a test command. The user's global CLAUDE.md
   holds only personal rules; never carry them into the project.
 - External libraries whose API is fast-moving or easy to misremember.
 - Checks for `reviewer`'s "Project-specific checks": concrete mistakes this project is
